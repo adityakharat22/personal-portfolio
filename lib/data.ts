@@ -1,9 +1,9 @@
-import { ExperienceItem, StackLayer, WorkItem } from "./types";
+import { AboutParagraph, ExperienceItem, StackLayer, WorkItem } from "./types";
 
 export const profile = {
   firstName: "Aditya",
   lastName: "Kharat",
-  title: "software development  · AI enginner",
+  title: "software developer  · AI engineer",
   tagline:
     " I design systems built to scale, endure and evolve — not just to get by.",
   email: "adityakharat37@gmail.com",
@@ -12,7 +12,7 @@ export const profile = {
   resumeUrl: "/resume_aditya.pdf",
 };
 
-export const about = {
+export const about: { paragraphs: AboutParagraph[] }={
   paragraphs: [
     {
       parts: [
@@ -28,7 +28,7 @@ export const about = {
         },
         
     
-        { text: "  My focus is on creating practical software that combines intelligent models with scalable backend systems to solve real-world problems. " },
+        { text: "  My focus is on creating practical software that combines intelligent models with scalable backend systems to solve real-world problems. " }
         ,
       ],
     },

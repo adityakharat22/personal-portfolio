@@ -33,3 +33,14 @@ export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
 }
+
+export interface AboutPart {
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+}
+
+export interface AboutParagraph {
+  parts: AboutPart[];
+}
