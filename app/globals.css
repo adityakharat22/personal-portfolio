@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink dark:bg-night dark:text-mist font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  p {
+    line-height: 1.6; /* 25.6px at 16px base — matches reference computed style */
+  }
+
+  ::selection {
+    @apply bg-signal/20 text-ink dark:text-mist;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3ecf8e;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.14em] text-signal dark:text-signal-light;
+  }
+
+  .tag-pill {
+    @apply inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-[11px] tracking-wide transition-colors duration-200;
+    @apply border-signal/15 bg-signal-soft text-signal;
+    @apply dark:border-signal-light/15 dark:bg-signal-light/[0.08] dark:text-signal-light;
+  }
+
+  .link-underline {
+    @apply relative text-ink dark:text-mist transition-colors duration-200;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease, color 0.3s ease;
+  }
+
+  .link-underline:hover {
+    @apply text-signal dark:text-signal-light;
+    background-size: 100% 1px;
+  }
+}
+
+/* Chat scrollbar */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(62, 207, 142, 0.35);
+  border-radius: 999px;
+}
+
+/* Node graph connecting lines */
+.node-line {
+  stroke: currentColor;
+  stroke-opacity: 0.18;
+  stroke-dasharray: 3 4;
+  transition: stroke-opacity 0.3s ease, stroke 0.3s ease, stroke-dasharray 0.3s ease;
+}
+.node-line.active {
+  stroke-opacity: 1;
+  stroke-dasharray: none;
+}
