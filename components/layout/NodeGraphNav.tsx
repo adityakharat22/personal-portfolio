@@ -16,7 +16,6 @@ const positions: Record<string, Point> = {
   experience: { x: 150, y: 104 },
   work: { x: 245, y: 104 },
   stack: { x: 150, y: 178 },
-  assistant: { x: 245, y: 178 },
 };
 
 const edges: { from: string; to: string; fromPoint: Point; toPoint: Point }[] =
@@ -34,12 +33,6 @@ const edges: { from: string; to: string; fromPoint: Point; toPoint: Point }[] =
       to: "stack",
       fromPoint: positions.experience,
       toPoint: positions.stack,
-    },
-    {
-      from: "work",
-      to: "assistant",
-      fromPoint: positions.work,
-      toPoint: positions.assistant,
     },
   ];
 

@@ -22,13 +22,6 @@ export const sections: SectionMeta[] = [
     eyebrow: "04 — stack",
     parentId: "experience",
   },
-  {
-    id: "assistant",
-    index: "05",
-    label: "Assistant",
-    eyebrow: "05 — ai assistant",
-    parentId: "work",
-  },
 ];
 
 export const topLevelSections = sections.filter((s) => !s.parentId);

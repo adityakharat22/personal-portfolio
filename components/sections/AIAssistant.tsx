@@ -5,9 +5,8 @@ import { Send, Sparkles } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { assistantCannedReplies, suggestedQuestions } from "@/lib/data";
 import { ChatMessage } from "@/lib/types";
-import { sections } from "@/lib/sections";
 
-const eyebrow = sections.find((s) => s.id === "assistant")!.eyebrow;
+const eyebrow = "05 — ai assistant";
 
 const INTRO_MESSAGE: ChatMessage = {
   id: "intro",
